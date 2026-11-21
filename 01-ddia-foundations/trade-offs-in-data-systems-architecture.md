@@ -53,3 +53,23 @@ that a data lake simply contains files, without imposing any particular file for
 encoded using a file format such as `Avro` or `Parquet`. Besides being
 more flexible, a data lake is also often `cheaper than relational data storage`.
 
+## `Systems of Record and Derived Data Systems`
+* <i>System of Record</i> : Also known as `Source of Truth`, holds the authoritative or canonical version of data. When new data comes in, for example as an user input, it's first written here.
+* <i>Derived Data System</i> : It is the result of taking existing data from another system and transforming or processing it in some way.</br>
+A classic example is <i>`cache`</i> : data can be served from cache if present, but if the cache doesn't contain what you need, you can falback to the underlying database.
+</br>
+Other examples in this caytegory : <i>Denormalized values, indexes, materialized views, transformed data representations, and models trained on a dataset also fall into this category.</i>
+
+But technically speaking, derived data is <i>redundant</i>, in the sense that it duplicates existing information. However, this data is often essential for getting good performance on read queries.
+
+So from this point of view, Analytical Systems ar often Derived Data Systems cause the are the results of processing data from another systems(Also consumers of data created elsewhere).The systems of record are the **<i>Primary Databases</i>** to which data is first written, whereas the derived data systems are the indexes and caches that speed up common read operations, especially for queries that the system of record cannot answer efficiently.</br>
+`Note:` A database at it own is not a Derived Data Sysem or a System of Record. <i>The distinction between this two depends not on the tools, but on the way you use it in your application.</i>
+
+## `Cloud Versus Self-Hosting`
+With anything that an organization need to do, one of the first question is whether it should be done in house or outsourced.</br> <i>That's shoud you build or should you buy ?</i>
+
+![alt text](../images/cloud_self_hosting.png)
+Simply, services in the business domain which are the core subdomain for the company should be implemented <i>`in house`</i> cause they are made for competitive purposes, whereas things that are non-core, routine, or commonplace should be left to a vendor.
+</br>To give an extreme example, <i>most companies do not fabricate their own CPUs, since it is cheaper to buy them from the semiconductor manufacturers.</i>
+
+
