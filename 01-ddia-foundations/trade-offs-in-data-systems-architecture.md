@@ -72,4 +72,32 @@ With anything that an organization need to do, one of the first question is whet
 Simply, services in the business domain which are the core subdomain for the company should be implemented <i>`in house`</i> cause they are made for competitive purposes, whereas things that are non-core, routine, or commonplace should be left to a vendor.
 </br>To give an extreme example, <i>most companies do not fabricate their own CPUs, since it is cheaper to buy them from the semiconductor manufacturers.</i>
 
+## `Pros and Cons of Cloud Services`
+### `Pros`
+- <i>Cloud Services</i> help you to scale your computing resources up or down in response to change in demand .
+- Outsourcing the operation of a system to a company that specializes in running it can
+potentially result in better service, since the provider gains operational expertise from
+providing the service to many customer .
+### `Cons`
+The biggest downside of a cloud service is that you have no control over it:
+- If it's lacking a feature you need, all you cna do is politely ask the Vendor; whether they will add it; you generally cannot implement it yourself.
+- If the service goes down, all you can do is to wait for it to recover.
+- If you are using a service in a way that triggers a bug or causes performance problems, diagnosing the issus will be difficult.</br>
+<i>With software that you run
+yourself, you can get performance metrics and debugging information from the
+operating system to help you understand its behavior, and you can look at the
+server logs. With a service hosted by a vendor, you usually do not have access to
+these internals.</i>
+- If the service shuts down or becomes unacceptably expensive, or if the vendor changes their product in a way you don’t like, you are at their mercy; continuing
+to run an old version of the software is usually not an option, so you’ll be forced
+to migrate to an alternative service.
+
+Despite all these risks, it has become more and more popular for organizations to
+build new applications on top of cloud services, or to adopt a hybrid approach in
+which cloud services are used for some aspects of a system. However, cloud services
+will not subsume all in-house data systems. Many older systems predate the cloud,
+and for any services that have specialist requirements that existing cloud services
+cannot meet, `in-house systems remain necessary`. For example, very latency-sensitive
+applications such as high-frequency trading require full control of the hardware.
+
 
