@@ -100,4 +100,23 @@ and for any services that have specialist requirements that existing cloud servi
 cannot meet, `in-house systems remain necessary`. For example, very latency-sensitive
 applications such as high-frequency trading require full control of the hardware.
 
+## `Separation of Storage and Compute`
+In a traditional systems architecture, the same computer is responsible for both
+<i>storage (disk) and computation (CPU and RAM)</i>, but in cloud native systems, these
+two responsibilities have become somewhat separated, or disaggregated: for example, S3 only stores files, and if you want to analyze that data, you will have to run the analysis code somewhere outside of S3. This implies transferring the data over the `network`.</br>
+<i>`Note:` S3 is an object storage services designed for long-term storage of fairly large files, ranging from hundreds of kilobytes to several gigabytes in size. Typically used in cloud native serivces.</i>
 
+## `Distributed Versus Single-Node Systems`
+A system that involves several machines communicating via a network is called a <i>Distributed System</i>. Each of the processes participating in a distributed system is called
+a <i>node</i>. You might want to use this type of system for various reasons:
+- Inherent distribution
+- Requests between cloud services
+- Fault tolerance/high availability
+- Scalability
+- Latency
+- Elasticity
+- Specialized hardware
+- Legal compliance
+- Substainability
+
+These reasons apply to both services that you write yourself (application code) andservices consisting of off-the-shelf software (such as databases)
