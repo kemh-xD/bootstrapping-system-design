@@ -120,3 +120,22 @@ a <i>node</i>. You might want to use this type of system for various reasons:
 - Substainability
 
 These reasons apply to both services that you write yourself (application code) andservices consisting of off-the-shelf software (such as databases)
+### `Problems with Distributed Systems`
+Distributed systems also have downsides. Every request and API call that traverses the network needs to deal with the possibility of failure.The network may be interupted, or the service may be overloaded or crash, and therefore any request may time out without receiving a response. In this case, we don't know whether the service received the request, and simply retrying it might not be safe.</br>
+
+## `Microservies and Serverless`
+The most common way of distributing a system across multiple machines is to divide
+them into clients and servers and `let the clients make requests to the servers`. The same process may be both a <i>server</i> (handling incoming requests) and a <i>client</i> (making outbound requests to other services).</br>
+This way of building application has traditionally been called a `service-oriented architecture (SOA)`; more recently, the idea has been refined into a `microservices architecture`.</br>
+In a microservices architecture, a service has one <i>well-defined purpose</i>; each service exposes an API that can be called by clients via the network and each service has one team that is reponsible for its maintenance.</br>
+
+Dividing a complex piece of Software into multiple services has several advantages: 
+- each service <i>can be updated independently</i>, reducing coordination and effort among teams;
+- each service <i>can be assigned the hardware resources it needs</i>;
+- it common for each service to <i>have its own databases and not to share databases between services</i>;
+
+One the other hand, having many services can itself breed complexity. Microservices are primarily a technical solution to a people problem: allowing different teams to make progress independently without having to coordinate with each other. This is valuable in a large company, but in a small company with fewer teams, using microservices is likely to be unnecessary overhead, and implementing the application in the simplest way possible is preferable.
+
+<i>`Serverless`</i>, or <i>function as a service (FaaS)</i>, is another approach to deploying services, in which the management of the infra is outsourced to a cloud vendor. Just as cloud storage replaced capacity planning (deciding in advance how many disks to buy) with a <i>metered billing</i> model, the serverless approach is bringing metered billing to code execution: `you pay only for the time that your application code is running rather than having to provision resources in advance`. The term “serverless” can also be misleading; each serverless function execution still runs on a server, but subsequent executions might run on a different one.</br>
+What’s more, infrastructure services such as `BigQuery` and various `Kafka` offerings have adopted “serverless” terminology to signal that their services autoscale and that they bill by usage rather
+than machine instances.
