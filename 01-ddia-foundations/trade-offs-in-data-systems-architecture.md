@@ -27,7 +27,7 @@ use the OLAP system interactively for explorative queries.
 ## `Data Warehousing`
 Def : Separate database system for analytics purposes.
 The data warehouse contains a read-only copy of the data from all the various OLTP
-systems in the company<br/>
+systems in the company.<br/>
 Data is extracted from OLTP databases (using either a periodic data dump or a continuous stream of updates),<br/> 
 transformed into an analysis-friendly schema, cleaned up, and then loaded into the data warehouse.
 This process of getting data into the data warehouse is known as `extract–transform–load (ETL)`.
@@ -139,3 +139,8 @@ One the other hand, having many services can itself breed complexity. Microservi
 <i>`Serverless`</i>, or <i>function as a service (FaaS)</i>, is another approach to deploying services, in which the management of the infra is outsourced to a cloud vendor. Just as cloud storage replaced capacity planning (deciding in advance how many disks to buy) with a <i>metered billing</i> model, the serverless approach is bringing metered billing to code execution: `you pay only for the time that your application code is running rather than having to provision resources in advance`. The term “serverless” can also be misleading; each serverless function execution still runs on a server, but subsequent executions might run on a different one.</br>
 What’s more, infrastructure services such as `BigQuery` and various `Kafka` offerings have adopted “serverless” terminology to signal that their services autoscale and that they bill by usage rather
 than machine instances.
+
+## `Summary`
+The theme of this chapter has been to understand trade-offs. That is to recognize that many questions do not have one right answer, but several possibilities that each have pros and cons. We explored some of the most important choices that affect the architecture of data systems, and we introduced terminology that will be used throughout the rest of the journey.
+
+
