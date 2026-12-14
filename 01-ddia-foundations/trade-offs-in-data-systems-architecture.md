@@ -1,7 +1,7 @@
 # `CHAPTER 1 - TRADE-OFFS IN DATA SYSTEMS ARCHITECTURE`
 <i>There are no solutions; there are only trade-offs. […] But you try to get the best trade-off you
 can get, and that’s all you can hope for.  
-—Thomas Sowell, interview with Fred Barnes (2005)</i>
+...Thomas Sowell, interview with Fred Barnes (2005)</i>
 
 ## `Introduction`
 Small amounts of data, which can be stored and processed on a single machine, are
